@@ -19,17 +19,13 @@ public class ModCommands {
                 .then(Commands.literal("status").executes(ctx -> {
                     ServerPlayer player = ctx.getSource().getPlayerOrException();
                     PlayerStats s = GrandLineSavedData.get(ctx.getSource().getServer()).getOrCreate(player.getUUID());
-                    ctx.getSource().sendSuccess(() -> Component.literal(
-                        "§6=== GrandLine Status ===
-"
-                        + "§7Faction: §f" + s.getFaction().getDisplayName() + "
-"
-                        + "§7Devil Fruit: §d" + s.getDevilFruit().getDisplayName() + "
-"
-                        + "§7Bounty: §c" + s.getBounty() + "  §7Belly: §e" + s.getBelly() + "
-"
-                        + "§7Energy: §b" + s.getEnergy() + "/" + PlayerStats.MAX_ENERGY
-                    ), false);
+                   ctx.getSource().sendSuccess(() -> Component.literal(
+                     "§6=== GrandLine Status ===\\n"
+                     + "§7Faction: §f" + s.getFaction().getDisplayName() + "\\n"
+                     + "§7Devil Fruit: §d" + s.getDevilFruit().getDisplayName() + "\\n"
+                     + "§7Bounty: §c" + s.getBounty() + "  §7Belly: §e" + s.getBelly() + "\\n"
+                     + "§7Energy: §b" + s.getEnergy() + "/" + PlayerStats.MAX_ENERGY
+                 ), false);
                     return 1;
                 }))
                 .then(Commands.literal("faction")
